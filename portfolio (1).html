@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>覃雨 QIN YU — AIGC 视觉作品集</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* ==========================================================
+   暗紫色主题 · 编辑排版风
+   改色直接动下面 CSS 变量即可
+   ========================================================== */
+:root{
+  --bg:        #140d20;   /* 页面底色 */
+  --bg-soft:   #1c1330;   /* 区块底色 */
+  --ink:       #ece6f7;   /* 主文字 */
+  --sub:       #a99cbf;   /* 次要文字 */
+  --faint:     #6f5f8c;   /* 弱化文字 / 编号 */
+  --line:      #33254d;   /* 细线 */
+  --primary:   #8b5cf6;   /* 主紫 */
+  --primary-2: #c084fc;   /* 亮紫 */
+  --accent:    #6d28d9;   /* 深紫 */
+  --radius:    0;         /* 参考站无圆角，需要可改 12px */
+  --maxw:      1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul{list-style:none}
+.shell{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.en{font-family:"Space Grotesk","Noto Sans SC",sans-serif;letter-spacing:.08em}
+
+/* ============ 顶部导航 ============ */
+.nav{position:sticky;top:0;z-index:50;background:rgba(20,13,32,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:baseline;gap:10px;font-weight:700}
+.logo .mono{font-family:"Space Grotesk";font-size:18px;letter-spacing:2px;color:var(--primary-2)}
+.logo .cn{font-size:14px;color:var(--sub)}
+.nav-links{display:flex;gap:30px;font-size:14px}
+.nav-links a{color:var(--sub);transition:color .2s}
+.nav-links a:hover{color:var(--primary-2)}
+.nav-links .resume{border:1px solid var(--line);padding:7px 16px;border-radius:999px;color:var(--ink)}
+
+/* ============ Hero ============ */
+.hero{padding:90px 0 60px;border-bottom:1px solid var(--line)}
+.hero-tag{font-size:13px;color:var(--primary-2);letter-spacing:.25em;margin-bottom:28px}
+.hero h1{font-size:clamp(44px,8vw,104px);font-weight:600;line-height:1.08;letter-spacing:.01em}
+.hero h1 .thin{color:var(--sub);font-weight:300}
+.hero-role{margin-top:26px;font-family:"Space Grotesk";font-size:16px;color:var(--sub);letter-spacing:.12em}
+.hero-bio{max-width:560px;margin-top:18px;color:var(--sub);font-size:15px}
+.hero-actions{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-size:15px;border:1px solid var(--line);border-radius:999px;transition:.2s}
+.btn.primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));border-color:transparent;color:#fff}
+.btn:hover{opacity:.88}
+.hero-meta{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 32px;font-size:14px;color:var(--sub)}
+.hero-meta b{color:var(--ink);font-weight:500}
+
+
+/* ============ 通用章节 ============ */
+section{padding:80px 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+.sec-no{font-family:"Space Grotesk";font-size:15px;color:var(--primary-2)}
+.sec-title{font-size:30px;font-weight:600}
+.sec-sub{color:var(--sub);max-width:620px;margin-bottom:48px;font-size:15px}
+.sec-sub .en{color:var(--faint)}
+
+/* ============ 分类小节 ============ */
+.group{padding:44px 0;border-top:1px solid var(--line)}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.group-head h3{font-size:21px;font-weight:600}
+.group-head .en{font-size:13px;color:var(--faint);margin-top:4px}
+.group-head .count{font-family:"Space Grotesk";font-size:14px;color:var(--sub)}
+
+/* ============ 作品网格 ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.card{border:1px solid var(--line);background:var(--bg-soft);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:var(--primary)}
+.card-cover{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;position:relative;overflow:hidden;background:var(--bg-soft2)}
+.card-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.card-cover.g1{background:linear-gradient(135deg,#3b1d63,#8b5cf6)}
+.card-cover.g2{background:linear-gradient(135deg,#241638,#6d28d9)}
+.card-cover.g3{background:linear-gradient(135deg,#4c1d95,#c084fc)}
+.card-cover .plus{position:absolute;top:12px;right:12px;width:30px;height:30px;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}
+.card-body{padding:16px}
+.card-body h4{font-size:15px}
+.card-body .en{font-size:12px;color:var(--faint);margin-top:3px}
+
+/* ============ 短剧成片列表 ============ */
+.film-list{border-top:1px solid var(--line)}
+.film{display:grid;grid-template-columns:80px 1fr auto;gap:22px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.film .fno{font-family:"Space Grotesk";color:var(--faint);font-size:14px}
+.film h4{font-size:17px}
+.film .en{font-size:12px;color:var(--faint);margin-top:4px}
+.film .link{font-size:14px;color:var(--primary-2)}
+.film .link:hover{text-decoration:underline}
+
+/* ============ 关于我 ============ */
+.about-quote{font-size:clamp(24px,3.4vw,38px);font-weight:500;line-height:1.5;max-width:820px;margin-bottom:24px}
+.about-quote em{color:var(--primary-2);font-style:normal}
+.about-bio{color:var(--sub);max-width:620px;margin-bottom:50px}
+.about-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.col h3{font-size:14px;letter-spacing:.15em;color:var(--sub);margin-bottom:24px}
+.edu{padding:20px 0;border-top:1px solid var(--line)}
+.edu .time{font-family:"Space Grotesk";font-size:13px;color:var(--primary-2)}
+.edu h4{font-size:16px;margin:6px 0 4px}
+.edu p{font-size:14px;color:var(--sub)}
+.edu .courses{margin-top:8px;font-size:13px;color:var(--faint)}
+.skill{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.skill .no{font-family:"Space Grotesk";color:var(--primary-2)}
+.skill h4{font-size:16px;margin-bottom:4px}
+.skill p{font-size:14px;color:var(--sub)}
+.exp{padding:20px 0;border-top:1px solid var(--line)}
+.exp .time{font-family:"Space Grotesk";font-size:13px;color:var(--primary-2)}
+.exp h4{font-size:16px;margin:6px 0 4px}
+.exp p{font-size:14px;color:var(--sub)}
+.exp ul{margin-top:6px;padding-left:18px}
+.exp ul li{font-size:14px;color:var(--sub);list-style:disc}
+
+/* ============ 联系 ============ */
+.contact{border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(32px,5vw,56px);font-weight:600;line-height:1.2;margin-bottom:40px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.c-item .lbl{font-size:13px;color:var(--faint);letter-spacing:.15em;margin-bottom:8px}
+.c-item .val{font-size:17px}
+.c-item .val.sub{color:var(--sub)}
+
+/* ============ 页脚 ============ */
+footer{padding:30px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--faint)}
+.to-top{color:var(--sub)}
+.to-top:hover{color:var(--primary-2)}
+
+/* ============ 图片弹窗预览 ============ */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(10,6,18,.93);display:flex;align-items:center;justify-content:center;padding:44px;opacity:0;pointer-events:none;transition:opacity .25s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:90%;max-height:82%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.lightbox-close{position:absolute;top:22px;right:28px;background:none;border:none;color:#fff;font-size:36px;cursor:pointer;line-height:1;width:40px;height:40px}
+.lightbox-close:hover{color:var(--primary-2)}
+.lightbox-cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--sub);font-size:15px}
+body.lb-open{overflow:hidden}
+.card-cover img{cursor:zoom-in}
+
+/* ============ 响应式 ============ */
+@media (max-width:760px){
+  .about-cols{grid-template-columns:1fr;gap:36px}
+  .contact-grid{grid-template-columns:1fr}
+  .film{grid-template-columns:50px 1fr}
+  .film .link{grid-column:2}
+  .nav-links{gap:16px;font-size:13px}
+  .nav-links a:not(.resume){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 导航 ============ -->
+<nav class="nav">
+  <div class="shell nav-inner">
+    <a class="logo" href="#top">
+      <span class="mono">QY</span>
+      <span class="cn">覃雨 / QIN YU</span>
+    </a>
+    <div class="nav-links">
+      <a href="#works">视觉作品</a>
+      <a href="#films">AI 短剧</a>
+      <a href="#about">关于我</a>
+      <a href="#contact">联系方式</a>
+      <a class="resume" href="assets/resume.docx" download="覃雨-简历.docx">下载简历 ↓</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ Hero 个人信息 ============ -->
+<header class="hero" id="top">
+  <div class="shell">
+    <div class="hero-tag">PORTFOLIO 2026</div>
+    <h1>让想象<br/><span class="thin">成为可见。</span></h1>
+    <div class="hero-role">AIGC VISUAL CREATOR / AI 漫剧制作</div>
+    <p class="hero-bio">
+      动画专业本科背景，专注 AI 漫剧与 AIGC 短剧制作。从人物、场景资产到分镜、视频生成、后期剪辑与交付，在完整流程中把控画面一致性与成片节奏，让创意成为可见的叙事。
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#films">观看短剧 ↗</a>
+      <a class="btn" href="#works">探索作品 ↘</a>
+    </div>
+    <div class="hero-meta">
+      <span>📍 现居 <b>浙江杭州</b></span>
+      <span>🗺️ 籍贯 <b>湖北恩施</b></span>
+      <span>💼 工作年限 <b>1 年</b></span>
+      <span>📧 <b>2561324908@qq.com</b></span>
+      <span>📱 <b>18674113592</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 视觉作品 ============ -->
+<section id="works">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="sec-no">01 /</span>
+      <h2 class="sec-title">SELECTED WORKS</h2>
+    </div>
+    <p class="sec-sub">视觉作品与创作现场。从单帧视觉到连续叙事，收录 AIGC 制作中的关键能力：资产一致性、镜头语言与成片节奏，共同构成作品的完成度。<span class="en">（卡片封面可替换为原比例大图）</span></p>
+
+    <!-- 01 人物资产 -->
+    <div class="group">
+      <div class="group-head">
+        <div>
+          <h3>01 人物资产</h3>
+          <div class="en">CHARACTER ASSETS · 角色设定与一致性</div>
+        </div>
+        <span class="count">CHARACTERS</span>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="card-cover"><img src="assets/char-female-real.png" alt="仿真人-女"><span class="plus">+</span></div><div class="card-body"><h4>仿真人-女</h4><div class="en">REALISTIC CHARACTER</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/char-female-3d-1.png" alt="3D-女"><span class="plus">+</span></div><div class="card-body"><h4>3D-女</h4><div class="en">3D CHARACTER</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/char-female-3d-2.png" alt="3D-女2"><span class="plus">+</span></div><div class="card-body"><h4>3D-女2</h4><div class="en">3D CHARACTER</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/char-male-real.png" alt="仿真人-男"><span class="plus">+</span></div><div class="card-body"><h4>仿真人-男</h4><div class="en">REALISTIC CHARACTER</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/char-male-3d-1.jpg" alt="3D-男"><span class="plus">+</span></div><div class="card-body"><h4>3D-男</h4><div class="en">3D CHARACTER</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/char-male-3d-2.jpg" alt="3D-男2"><span class="plus">+</span></div><div class="card-body"><h4>3D-男2</h4><div class="en">3D CHARACTER</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/char-ensemble.png" alt="多人资产"><span class="plus">+</span></div><div class="card-body"><h4>多人资产</h4><div class="en">ENSEMBLE ASSETS</div></div></article>
+      </div>
+    </div>
+
+    <!-- 02 场景资产 -->
+    <div class="group">
+      <div class="group-head">
+        <div>
+          <h3>02 场景资产</h3>
+          <div class="en">ENVIRONMENT ASSETS · 空间与镜头视角</div>
+        </div>
+        <span class="count">ENVIRONMENTS</span>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="card-cover"><img src="assets/scene-3d.png" alt="3D-场景"><span class="plus">+</span></div><div class="card-body"><h4>3D-场景</h4><div class="en">3D ENVIRONMENT</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/scene-panorama.png" alt="场景全景图"><span class="plus">+</span></div><div class="card-body"><h4>场景全景图</h4><div class="en">PANORAMA</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/scene-multiview.png" alt="场景四视图"><span class="plus">+</span></div><div class="card-body"><h4>场景四视图</h4><div class="en">MULTI-VIEW ASSET</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/scene-frontal.png" alt="正打场景"><span class="plus">+</span></div><div class="card-body"><h4>正打场景</h4><div class="en">FRONTAL SHOT</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/scene-reverse.png" alt="反打场景"><span class="plus">+</span></div><div class="card-body"><h4>反打场景</h4><div class="en">REVERSE SHOT</div></div></article>
+      </div>
+    </div>
+
+    <!-- 03 AI 短剧成片 -->
+    <div class="group" id="films">
+      <div class="group-head">
+        <div>
+          <h3>03 AI 短剧成片</h3>
+          <div class="en">AIGC SHORT DRAMAS · 从视觉生成到完整叙事</div>
+        </div>
+        <span class="count">04 FILMS</span>
+      </div>
+      <div class="film-list">
+        <div class="film">
+          <span class="fno">FILM / 01</span>
+          <div><h4>《被挖灵脉后我飞升上仙》</h4><div class="en">AIGC SHORT DRAMA</div></div>
+          <a class="link" href="https://novelquickapp.com/s/MhTldCaScpo/" target="_blank" rel="noopener noreferrer">观看 ↗</a>
+        </div>
+        <div class="film">
+          <span class="fno">FILM / 02</span>
+          <div><h4>《婚礼当天我改嫁百万摄影师》</h4><div class="en">AIGC SHORT DRAMA</div></div>
+          <a class="link" href="https://novelquickapp.com/s/Q7VqPAXBiaA/" target="_blank" rel="noopener noreferrer">观看 ↗</a>
+        </div>
+        <div class="film">
+          <span class="fno">FILM / 03</span>
+          <div><h4>《大胤狂婿》</h4><div class="en">AIGC SHORT DRAMA</div></div>
+          <a class="link" href="https://novelquickapp.com/s/45IEstM2rL8/" target="_blank" rel="noopener noreferrer">观看 ↗</a>
+        </div>
+        <div class="film">
+          <span class="fno">FILM / 04</span>
+          <div><h4>《巧手厨娘惹不起》</h4><div class="en">AIGC SHORT DRAMA</div></div>
+          <a class="link" href="https://novelquickapp.com/s/eewWXNc6IB8/" target="_blank" rel="noopener noreferrer">观看 ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 其他作品 -->
+    <div class="group">
+      <div class="group-head">
+        <div>
+          <h3>04 其他作品</h3>
+          <div class="en">OTHER WORKS · 视觉物料、后期与动画练习</div>
+        </div>
+        <span class="count">OTHER</span>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="card-cover"><img src="assets/other-edit-1.png" alt="剪辑工程截图1"><span class="plus">+</span></div><div class="card-body"><h4>剪辑工程截图1</h4><div class="en">EDITING PROCESS</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/other-edit-2.png" alt="剪辑工程截图2"><span class="plus">+</span></div><div class="card-body"><h4>剪辑工程截图2</h4><div class="en">EDITING PROCESS</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/other-furniture.jpg" alt="家具美工"><span class="plus">+</span></div><div class="card-body"><h4>家具美工</h4><div class="en">GRAPHIC DESIGN</div></div></article>
+        <article class="card"><div class="card-cover"><img src="assets/other-drawing.jpg" alt="绘画作品"><span class="plus">+</span></div><div class="card-body"><h4>绘画作品</h4><div class="en">DRAWING</div></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 关于我 ============ -->
+<section id="about" style="border-top:1px solid var(--line)">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="sec-no">02 /</span>
+      <h2 class="sec-title">ABOUT ME</h2>
+    </div>
+    <p class="about-quote">“积极开朗，稳重负责，<br/><em>接受新事物快，敢于担当。</em>”</p>
+    <p class="about-bio">
+      动画专业出身，具备视觉风格、叙事节奏与后期声音的综合意识；工作中能独立完成 AIGC 漫剧全流程，重视素材规范与可复用的交付标准。学习接受能力强，能迅速掌握新的理论与工具技能。
+    </p>
+
+    <div class="about-cols">
+      <div class="col">
+        <h3>EDUCATION / 教育背景</h3>
+        <div class="edu">
+          <div class="time">2021.06 — 2025.09</div>
+          <h4>武汉纺织大学</h4>
+          <p>动画 · 本科</p>
+          <p class="courses">主修：西方艺术史、设计速写、色彩与构成、动画概论、漫画基础、动画场景设计、三维建模、数字影像合成、动画运动规律、定格动画、版式设计、MG 动画设计、数字插画、动画成品制作。</p>
+        </div>
+
+        <h3 style="margin-top:40px">EXPERIENCE / 工作经历</h3>
+        <div class="exp">
+          <div class="time">AIGC 短剧制作 · 离职</div>
+          <h4>云爻科技有限公司</h4>
+          <p>负责 AIGC 短剧制作全流程把控与制作：</p>
+          <ul>
+            <li>前期：依据剧本提炼人物 / 场景资产库，把控提示词整体风格，确保素材一致性；</li>
+            <li>中期：生成分镜与视频提示词，补充镜头，把控人物站位一致性，解决越轴、穿帮等问题；剪辑成片，把控剧情节奏、BGM 分层、音效与人声混音，完成调色与字幕；</li>
+            <li>后期：依据制片审核意见修改，完成工程分层打包、素材嵌套、版本回批交付，并产出人物介绍、海报、主角、工程截图等物料。</li>
+          </ul>
+        </div>
+        <div class="exp">
+          <div class="time">2025.08 — 2026.03 · 离职</div>
+          <h4>圣才电子书（武汉）有限公司</h4>
+          <p>制作 AI 漫剧，独立完成作品全流程，包括图片制作、人设制作、视频生成与后期成品剪辑。</p>
+        </div>
+      </div>
+
+      <div class="col">
+        <h3>CAPABILITIES / 专业技能</h3>
+        <div class="skill">
+          <span class="no">01</span>
+          <div><h4>AIGC 全流程制作</h4><p>剧本拆解、人物与场景资产库、分镜与视频提示词、画面与角色一致性把控。</p></div>
+        </div>
+        <div class="skill">
+          <span class="no">02</span>
+          <div><h4>绘画与视觉软件</h4><p>掌握 Adobe 专业系列软件，以及 CSP、SAI2 等绘画工具。</p></div>
+        </div>
+        <div class="skill">
+          <span class="no">03</span>
+          <div><h4>影视后期与剪辑</h4><p>成片剪辑、节奏把控、调色、字幕、音效与人声混音，按交付标准打包回批。</p></div>
+        </div>
+        <div class="skill">
+          <span class="no">04</span>
+          <div><h4>语言与办公</h4><p>大学英语 CET4、普通话二级甲等；熟练 Word、Excel、PPT。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 联系 ============ -->
+<section class="contact" id="contact">
+  <div class="shell">
+    <div class="sec-head">
+      <span class="sec-no">03 /</span>
+      <h2 class="sec-title">CONTACT</h2>
+    </div>
+    <h2>下一个故事，<br/>一起生成。</h2>
+    <div class="contact-grid">
+      <div class="c-item">
+        <div class="lbl">PHONE / 电话</div>
+        <div class="val">18674113592</div>
+      </div>
+      <div class="c-item">
+        <div class="lbl">EMAIL / 邮箱</div>
+        <div class="val">2561324908@qq.com</div>
+      </div>
+      <div class="c-item">
+        <div class="lbl">LOCATION / 所在地</div>
+        <div class="val sub">现居浙江杭州 · 籍贯湖北恩施</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 页脚 ============ -->
+<footer class="shell">
+  <span>© 2026 QIN YU · AIGC VISUAL PORTFOLIO</span>
+  <a class="to-top" href="#top">返回顶部 ↑</a>
+</footer>
+
+<!-- ============ 图片弹窗预览 ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+  <img id="lightboxImg" src="" alt="" />
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<script>
+(function(){
+  var lb     = document.getElementById('lightbox');
+  var lbImg  = document.getElementById('lightboxImg');
+  var lbCap  = document.getElementById('lightboxCap');
+  var lbBtn  = document.getElementById('lightboxClose');
+
+  function openLb(img){
+    lbImg.src = img.src;
+    lbImg.alt = img.alt || '';
+    lbCap.textContent = img.alt || '';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden','false');
+    document.body.classList.add('lb-open');
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden','true');
+    document.body.classList.remove('lb-open');
+    setTimeout(function(){ lbImg.src=''; }, 250);
+  }
+
+  document.querySelectorAll('.card-cover img').forEach(function(img){
+    img.addEventListener('click', function(){ openLb(img); });
+  });
+
+  lbBtn.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+})();
+</script>
+
+</body>
+</html>
